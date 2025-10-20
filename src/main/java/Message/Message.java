@@ -9,5 +9,5 @@ import java.time.LocalDateTime;
 / You could possibly use UTC as its meant to be a coordinated time zone (Thanks Elder Scrolls Online)
 */
 
-public record Message(Long id, String message, LocalDateTime createdAt) {
+public record Message(Long id, String message, LocalDateTime createdAt, boolean pinned) {
 }

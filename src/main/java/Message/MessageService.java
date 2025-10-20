@@ -5,6 +5,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Mono;
 
+import java.time.LocalDateTime;
+
 @Service
 public class MessageService {
 
@@ -19,8 +21,15 @@ public class MessageService {
 
 
     public Mono<Message> createMessage(Message message) {
-        logger.info("New message generated: {}", message); {
-            Message savedMessage = messageRepository.saveMessage(message);
+        Message entity = new Message(
+                null,
+                message.message(),
+                LocalDateTime.now(),
+                true
+        );
+
+        logger.info("New message generated: {}", entity); {
+            Message savedMessage = messageRepository.saveMessage(entity);
             return Mono.just(savedMessage);
         }
     }
