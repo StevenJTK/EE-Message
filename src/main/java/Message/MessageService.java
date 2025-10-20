@@ -3,9 +3,11 @@ package Message;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 public class MessageService {
@@ -32,5 +34,15 @@ public class MessageService {
             Message savedMessage = messageRepository.saveMessage(entity);
             return Mono.just(savedMessage);
         }
+    }
+
+    public Mono<Integer> getMessage(Long id) {
+        int hour = messageRepository.getMessageCreationHour(id);
+        return Mono.just(hour);
+    }
+
+    public Flux<Message> getAllMessages() {
+        List<Message> data = messageRepository.getMessages();
+        return Flux.fromIterable(data);
     }
 }
